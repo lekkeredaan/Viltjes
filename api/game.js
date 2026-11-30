@@ -111,7 +111,7 @@ async function checkAccess(raw, client) {
   let j = null, status = 0;
   try {
     const r = await fetch(CODE_API, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      method: 'POST', headers: { 'Content-Type': 'application/json', ...(process.env.RELAY_SECRET ? { 'x-ravotters-relay': process.env.RELAY_SECRET } : {}) },
       body: JSON.stringify({ code: access, gameSlug: GAME_SLUG, ip: client?.ip || undefined, geo: client?.geo || undefined }),
       signal: AbortSignal.timeout(10000),
     });
